@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x = 404?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono&family=Amiri&display=swap">
+<style>
+  :root{--paper:#fbfaf6;--ink:#1c1b19;--muted:#6b665c;--rule:#dcd6c8;--accent:#1f3b73;--xred:#a3262a}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--paper);color:var(--ink);
+       font-family:"STIX Two Text","Times New Roman",serif;font-size:19px;line-height:1.6;padding:24px}
+  html[lang="ar"] body{font-family:"Amiri","STIX Two Text",serif;font-size:21px}
+  .card{max-width:560px;text-align:center}
+  .meta{font-variant:small-caps;letter-spacing:.08em;font-size:14px;color:var(--muted);border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:4px 0;margin-bottom:30px}
+  .eq{font-size:clamp(54px,12vw,96px);line-height:1;margin:0 0 6px;direction:ltr;unicode-bidi:isolate}
+  .eq i{color:var(--xred);display:inline-block;animation:look 3s ease-in-out infinite}
+  @keyframes look{0%,100%{transform:translateX(0)}30%{transform:translateX(-10px) rotate(-6deg)}60%{transform:translateX(10px) rotate(6deg)}}
+  .sub{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);margin-bottom:26px}
+  p{margin:0 0 1em}
+  .found{display:inline-block;border:1px solid var(--accent);color:var(--accent);background:#e9eef7;border-radius:999px;padding:3px 14px;font-size:15px;margin:6px 0 22px}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="meta" id="meta"></div>
+  <div class="eq"><i>x</i> = 404 ?</div>
+  <div class="sub">Error 404 · Page not found · ∄ sayfa</div>
+  <p id="msg"></p>
+  <div class="found" id="found"></div><br>
+  <a id="home" href="./"></a>
+</div>
+<script>
+(function(){
+  var T = {
+    tr:{meta:"Etkileşimli Cebir Notları",msg:"<i>x</i> bulunamadı. Aradığınız sayfa tıpkı bir bilinmeyen gibi: var olduğundan emindiniz, ama hiçbir yerde yok.",found:"🔍 Keşif: Kayıp Sayfa",home:"← Ana sayfaya dön"},
+    en:{meta:"Interactive Algebra Notes",msg:"<i>x</i> not found. The page you wanted is just like an unknown: you were sure it existed, yet it is nowhere to be found.",found:"🔍 Discovery: Lost Page",home:"← Back to the main page"},
+    ar:{meta:"ملاحظات تفاعلية في الجبر",msg:"لم يُعثر على <i>x</i>. الصفحة التي تبحث عنها تشبه المجهول تمامًا: كنت متأكدًا من وجودها، لكنها غير موجودة في أي مكان.",found:"🔍 اكتشاف: الصفحة الضائعة",home:"→ العودة إلى الصفحة الرئيسية"},
+    math:{meta:"∮ Notlar(ℝ)",msg:"∄ sayfa : sayfa = <i>x</i>",found:"🔍 ✓",home:"↩ ⌂"}
+  };
+  function get(k,d){try{var v=localStorage.getItem("xibul."+k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+  function set(k,v){try{localStorage.setItem("xibul."+k,JSON.stringify(v));}catch(e){}}
+  var lang = get("lang","tr"); if(!T[lang]) lang="tr";
+  var L = T[lang];
+  document.documentElement.lang = lang==="math"?"tr":lang;
+  document.documentElement.dir = lang==="ar"?"rtl":"ltr";
+  document.getElementById("meta").textContent = L.meta;
+  document.getElementById("msg").innerHTML = L.msg;
+  document.getElementById("found").textContent = L.found;
+  var home = document.getElementById("home");
+  home.textContent = L.home;
+  var base = get("base", null);
+  if (!base) {
+    var seg = location.pathname.split("/")[1];
+    base = (location.hostname.slice(-10)===".github.io" && seg) ? "/"+seg+"/" : "/";
+  }
+  home.href = base;
+  var f = get("found", []); if (!Array.isArray(f)) f = [];
+  if (f.indexOf("notfound") < 0) { f.push("notfound"); set("found", f); }
+})();
+</script>
+</body>
+</html>

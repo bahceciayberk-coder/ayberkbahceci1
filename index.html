@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x'i Bul — Etkileşimli Cebir Notları</title>
+<meta name="description" content="Cebire etkileşimli bir giriş: denklem terazisi, parabol oyun alanı, akıl okuyan sayı ve gizli keşifler.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23fbfaf6' stroke='%231f3b73' stroke-width='3'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='serif' font-style='italic' fill='%231f3b73'%3Eπ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="piday-banner" class="piday-banner" data-i18n="piday" hidden></div>
+
+<header class="toolbar">
+  <div class="tb-inner">
+    <button id="emblem" class="emblem" type="button" aria-label="π"><i>π</i></button>
+    <span class="tb-brand" data-i18n="brand"></span>
+    <span class="tb-spacer"></span>
+    <nav class="langs" aria-label="Dil / Language">
+      <button class="lang-btn" type="button" data-lang="tr">TR</button>
+      <button class="lang-btn" type="button" data-lang="en">EN</button>
+      <button class="lang-btn ar-btn" type="button" data-lang="ar" title="العربية">ع</button>
+      <button class="lang-btn" type="button" data-lang="math" id="lang-math" title="Matematikçe" hidden>∑</button>
+    </nav>
+    <button id="roman-btn" class="roman-btn" type="button" aria-pressed="false" data-i18n-title="romanTitle">Ⅻ</button>
+    <button id="chip" class="chip" type="button"><span data-i18n="chip"></span> <b id="chip-n"></b></button>
+  </div>
+</header>
+
+<main class="page">
+
+  <!-- ================= Künye ================= -->
+  <section class="masthead">
+    <div class="meta"><span data-i18n="journal"></span><span data-i18n="issue"></span></div>
+    <div class="ident" dir="ltr">xibul:2612.0001 [math.HO]</div>
+    <h1 data-i18n="title"></h1>
+    <p class="dedication" data-i18n="dedication"></p>
+    <div class="abstract">
+      <h2 data-i18n="abstractLabel"></h2>
+      <p data-i18n="abstract"></p>
+      <p class="kw" data-i18n="keywords"></p>
+    </div>
+  </section>
+
+  <!-- ================= §1 Giriş ================= -->
+  <section id="s1">
+    <h2 class="sec"><span class="secnum num" data-n="1">1</span><span data-i18n="s1title"></span></h2>
+    <p data-i18n="s1p1"></p>
+    <ul class="ops-list">
+      <li data-i18n="s1li1"></li>
+      <li data-i18n="s1li2"></li>
+    </ul>
+    <p data-i18n="s1p2"></p>
+    <aside class="note"><span class="note-k">ع</span><span data-i18n="s1note"></span></aside>
+  </section>
+
+  <!-- ================= §2 Terazi ================= -->
+  <section id="s2">
+    <h2 class="sec"><span class="secnum num" data-n="2">2</span><span data-i18n="s2title"></span></h2>
+    <p class="def" data-i18n="s2def"></p>
+    <p data-i18n="s2how"></p>
+
+    <figure class="fig" id="fig-balance">
+      <div class="eq-big m" id="bal-eq"></div>
+      <div class="bal-grid">
+        <svg id="bal-svg" viewBox="0 0 600 360" role="img" aria-label="Denklem terazisi"></svg>
+        <div class="bal-log">
+          <div class="log-title" data-i18n="logTitle"></div>
+          <table id="bal-log" dir="ltr"></table>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn" type="button" data-op="subx">− <i>x</i></button>
+        <button class="btn" type="button" data-op="sub1">− <span class="num" data-n="1">1</span></button>
+        <button class="btn" type="button" data-op="add1">+ <span class="num" data-n="1">1</span></button>
+        <span class="divbox">
+          <input id="div-n" type="number" min="0" step="1" value="2" inputmode="numeric" aria-label="n">
+          <button class="btn" type="button" data-op="div" data-i18n="opDiv"></button>
+        </span>
+        <span class="ctl-spacer"></span>
+        <button class="btn ghost" type="button" id="bal-undo" data-i18n="undo"></button>
+        <button class="btn ghost" type="button" id="bal-new" data-i18n="newEq"></button>
+      </div>
+      <div class="status" id="bal-status" aria-live="polite"></div>
+      <figcaption data-i18n="fig1"></figcaption>
+    </figure>
+  </section>
+
+  <!-- ================= §3 Parabol ================= -->
+  <section id="s3">
+    <h2 class="sec"><span class="secnum num" data-n="3">3</span><span data-i18n="s3title"></span></h2>
+    <p data-i18n="s3p"></p>
+    <div class="display-eq" dir="ltr"><span class="m">Δ = <i>b</i>² − 4<i>ac</i></span><span class="eqno">(<span class="num" data-n="1">1</span>)</span></div>
+    <p data-i18n="s3cases"></p>
+
+    <figure class="fig" id="fig-parabola">
+      <div class="par-grid">
+        <div class="par-canvas-wrap"><canvas id="par-c" aria-label="f(x) grafiği"></canvas></div>
+        <div class="par-side">
+          <div class="fexpr m" id="f-expr" dir="ltr"></div>
+          <label class="sl" dir="ltr"><span class="m"><i>a</i></span><input type="range" id="sa" min="-3" max="3" step="0.1" value="1"><output id="oa"></output></label>
+          <label class="sl" dir="ltr"><span class="m"><i>b</i></span><input type="range" id="sb" min="-6" max="6" step="0.1" value="-2"><output id="ob"></output></label>
+          <label class="sl" dir="ltr"><span class="m"><i>c</i></span><input type="range" id="sc" min="-6" max="6" step="0.1" value="-3"><output id="oc"></output></label>
+          <dl class="readout">
+            <dt data-i18n="lblDelta"></dt><dd id="r-d" class="m"></dd>
+            <dt data-i18n="lblRoots"></dt><dd id="r-r" class="m"></dd>
+            <dt data-i18n="lblVertex"></dt><dd id="r-v" class="m"></dd>
+          </dl>
+          <div class="target-row">
+            <button class="btn" type="button" id="tg-btn"></button>
+            <button class="btn ghost" type="button" id="tg-new" data-i18n="targetNew" hidden></button>
+          </div>
+          <div class="status" id="tg-status" aria-live="polite"></div>
+        </div>
+      </div>
+      <figcaption data-i18n="fig2"></figcaption>
+    </figure>
+  </section>
+
+  <!-- ================= §4 Akıl okuyan sayı ================= -->
+  <section id="s4">
+    <h2 class="sec"><span class="secnum num" data-n="4">4</span><span data-i18n="s4title"></span></h2>
+    <p data-i18n="s4p"></p>
+
+    <figure class="fig narrow" id="fig-magic">
+      <div class="magic-card">
+        <div class="dots" id="m-dots"></div>
+        <div class="m-text" id="m-text"></div>
+        <div class="controls center">
+          <button class="btn primary" type="button" id="m-go"></button>
+          <button class="btn ghost" type="button" id="m-how" data-i18n="mHow" hidden></button>
+        </div>
+      </div>
+      <div class="theorem" id="m-proof" hidden>
+        <p id="m-prop"></p>
+        <p class="proof"><span id="m-proof-text"></span> <button class="qed" id="qed" type="button" aria-label="∎">∎</button></p>
+      </div>
+    </figure>
+  </section>
+
+  <!-- ================= Ek A: Formül satırı ================= -->
+  <section id="appA">
+    <h2 class="sec app"><span data-i18n="appTitle"></span></h2>
+    <p data-i18n="appP"></p>
+    <div class="repl" dir="ltr">
+      <div id="fx-out" class="fx-out" aria-live="polite"></div>
+      <form id="fx-form" autocomplete="off">
+        <span class="prompt">›</span>
+        <input id="fx-in" data-i18n-ph="appPh" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="formül">
+        <button class="btn" type="submit">=</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= Kaynakça ================= -->
+  <section id="refs" class="refs-sec">
+    <h2 class="sec"><span data-i18n="refTitle"></span></h2>
+    <ol class="refs" dir="ltr">
+      <li>al-Khwārizmī, M. ibn Mūsā (c. 820). <i>al-Kitāb al-mukhtaṣar fī ḥisāb al-jabr wa'l-muqābala</i>. Baghdad.</li>
+      <li>Rosen, F. (1831). <i>The Algebra of Mohammed ben Musa</i>. London: Oriental Translation Fund.</li>
+      <li>Euler, L. (1748). <i>Introductio in analysin infinitorum</i>. Lausanne: Bousquet.</li>
+      <li>Hardy, G. H. (1940). <i>Ramanujan: Twelve Lectures on Subjects Suggested by His Life and Work</i>. Cambridge University Press.</li>
+      <li>Metropolis, N. &amp; Ulam, S. (1949). The Monte Carlo method. <i>Journal of the American Statistical Association</i>, 44(247), 335–341.</li>
+    </ol>
+    <button class="lost-x" id="lost-x" type="button" aria-label="x">x</button>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="page">
+    <a href="#cevaplar" id="key-link" class="key-link" data-i18n="keyLink"></a>
+    <p class="colophon" data-i18n="colophon"></p>
+    <p class="colophon small">© <span class="num" data-n="2026">2026</span></p>
+  </div>
+</footer>
+
+<!-- ================= Cevap paneli ================= -->
+<div id="panel" class="drawer" hidden>
+  <div class="drawer-backdrop" data-close></div>
+  <aside class="drawer-box" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+    <header class="drawer-head">
+      <h2 id="panel-title" data-i18n="panelTitle"></h2>
+      <button class="icon-btn" type="button" data-close data-i18n-title="close">×</button>
+    </header>
+    <p class="muted" data-i18n="panelIntro"></p>
+    <div class="progress"><div class="progress-bar"><span id="prog-fill"></span></div><span id="prog-text"></span></div>
+    <ol id="egg-list" class="egg-list"></ol>
+    <button class="btn ghost small" type="button" id="reset-btn" data-i18n="reset"></button>
+  </aside>
+</div>
+
+<!-- ================= Modal & bildirimler ================= -->
+<div id="modal" class="modal" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-box" role="dialog" aria-modal="true">
+    <button class="icon-btn modal-x" type="button" data-close aria-label="×">×</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
