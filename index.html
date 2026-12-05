@@ -1,209 +1,521 @@
 <!DOCTYPE html>
-<html lang="tr" dir="ltr">
+<html lang="tr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>x'i Bul — Etkileşimli Cebir Notları</title>
-<meta name="description" content="Cebire etkileşimli bir giriş: denklem terazisi, parabol oyun alanı, akıl okuyan sayı ve gizli keşifler.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='29' fill='%23fbfaf6' stroke='%231f3b73' stroke-width='3'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='serif' font-style='italic' fill='%231f3b73'%3Eπ%3C/text%3E%3C/svg%3E">
+<title>x-LAB · Cebir Laboratuvarı</title>
+<meta name="description" content="Altı etkileşimli deneyle cebir: Harezmi'nin karesi, matris dönüşümleri, karmaşık kökler, fonksiyon osiloskobu, modüler aritmetik ve kaos.">
+<meta name="color-scheme" content="dark light">
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('xlab.theme'));if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='14' fill='%23070c16' stroke='%233ee6ff' stroke-width='3'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' font-family='Georgia,serif' font-style='italic' fill='%233ee6ff'%3Eπ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=IBM+Plex+Mono:wght@400;500&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" crossorigin="anonymous">
+<link rel="stylesheet" href="style.css?v=2.0">
 </head>
 <body>
 
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-bar"></span></div>
 <div id="piday-banner" class="piday-banner" data-i18n="piday" hidden></div>
 
-<header class="toolbar">
-  <div class="tb-inner">
-    <button id="emblem" class="emblem" type="button" aria-label="π"><i>π</i></button>
-    <span class="tb-brand" data-i18n="brand"></span>
-    <span class="tb-spacer"></span>
-    <nav class="langs" aria-label="Dil / Language">
-      <button class="lang-btn" type="button" data-lang="tr">TR</button>
-      <button class="lang-btn" type="button" data-lang="en">EN</button>
-      <button class="lang-btn ar-btn" type="button" data-lang="ar" title="العربية">ع</button>
-      <button class="lang-btn" type="button" data-lang="math" id="lang-math" title="Matematikçe" hidden>∑</button>
+<!-- ======================= ÜST ÇUBUK ======================= -->
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <button id="emblem" class="emblem" type="button" aria-label="π"><span>π</span></button>
+      <a href="#top" class="brand-text"><b>x-LAB</b><small data-i18n="brandSub"></small></a>
+    </div>
+    <nav class="nav" id="nav" aria-label="Deneyler">
+      <a href="#exp1"><i>01</i><span data-i18n="nav1"></span></a>
+      <a href="#exp2"><i>02</i><span data-i18n="nav2"></span></a>
+      <a href="#exp3"><i>03</i><span data-i18n="nav3"></span></a>
+      <a href="#exp4"><i>04</i><span data-i18n="nav4"></span></a>
+      <a href="#exp5"><i>05</i><span data-i18n="nav5"></span></a>
+      <a href="#exp6"><i>06</i><span data-i18n="nav6"></span></a>
+      <a href="#terminal"><i>&gt;_</i><span data-i18n="navTerm"></span></a>
     </nav>
-    <button id="roman-btn" class="roman-btn" type="button" aria-pressed="false" data-i18n-title="romanTitle">Ⅻ</button>
-    <button id="chip" class="chip" type="button"><span data-i18n="chip"></span> <b id="chip-n"></b></button>
+    <div class="tools">
+      <div class="seg" role="group" aria-label="Dil / Language">
+        <button class="seg-btn" type="button" data-lang="tr">TR</button>
+        <button class="seg-btn" type="button" data-lang="en">EN</button>
+        <button class="seg-btn" type="button" data-lang="math" id="lang-math" title="Matematikçe" hidden>∑</button>
+      </div>
+      <button id="theme-btn" class="icon-btn" type="button" data-i18n-title="themeToggle">
+        <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg>
+        <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+      </button>
+      <button id="chip" class="chip" type="button"><span class="chip-dot"></span><span class="chip-label" data-i18n="chip"></span><b id="chip-n">0/13</b></button>
+    </div>
   </div>
 </header>
 
-<main class="page">
+<main id="top">
 
-  <!-- ================= Künye ================= -->
-  <section class="masthead">
-    <div class="meta"><span data-i18n="journal"></span><span data-i18n="issue"></span></div>
-    <div class="ident" dir="ltr">xibul:2612.0001 [math.HO]</div>
-    <h1 data-i18n="title"></h1>
-    <p class="dedication" data-i18n="dedication"></p>
-    <div class="abstract">
-      <h2 data-i18n="abstractLabel"></h2>
-      <p data-i18n="abstract"></p>
-      <p class="kw" data-i18n="keywords"></p>
+<!-- ======================= GİRİŞ ======================= -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="kicker"><span class="led"></span><span data-i18n="heroKicker"></span></div>
+    <h1 data-i18n="heroTitle"></h1>
+    <p class="hero-lead" data-i18n="heroLead"></p>
+    <div class="hero-actions">
+      <a class="btn primary lg" href="#index" data-i18n="heroStart"></a>
+      <a class="btn lg" href="#terminal" data-i18n="heroTerminal"></a>
     </div>
-  </section>
+    <dl class="stats">
+      <div><dt>06</dt><dd data-i18n="statExp"></dd></div>
+      <div><dt>13</dt><dd data-i18n="statEggs"></dd></div>
+      <div><dt id="stat-lang">2</dt><dd data-i18n="statLang"></dd></div>
+      <div><dt>∞</dt><dd data-i18n="statQ"></dd></div>
+    </dl>
+  </div>
+  <figure class="hero-inst panel hud">
+    <div class="inst-bar"><span class="led"></span><span data-i18n="heroInst"></span><span class="spacer"></span><span class="mono" id="hero-m">m = 2.000</span></div>
+    <div class="hero-cv"><canvas id="hero-c" class="cv" aria-label="k ↦ m·k (mod 240)"></canvas></div>
+    <figcaption><span class="tex" data-tex="k \mapsto m\cdot k \pmod{240}"></span><a href="#exp5" data-i18n="heroGoto"></a></figcaption>
+  </figure>
+</section>
 
-  <!-- ================= §1 Giriş ================= -->
-  <section id="s1">
-    <h2 class="sec"><span class="secnum num" data-n="1">1</span><span data-i18n="s1title"></span></h2>
-    <p data-i18n="s1p1"></p>
-    <ul class="ops-list">
-      <li data-i18n="s1li1"></li>
-      <li data-i18n="s1li2"></li>
-    </ul>
-    <p data-i18n="s1p2"></p>
-    <aside class="note"><span class="note-k">ع</span><span data-i18n="s1note"></span></aside>
-  </section>
+<!-- ======================= DİZİN ======================= -->
+<section class="block" id="index">
+  <div class="sec-head"><span class="sec-no">00</span><h2 data-i18n="idxTitle"></h2></div>
+  <p class="sec-lead" data-i18n="idxLead"></p>
+  <div class="idx-grid">
+    <a class="idx-card" href="#exp1">
+      <div class="idx-top"><span class="sec-no">01</span><span class="lvl" data-i18n="lvlHigh"></span></div>
+      <svg class="idx-ico" viewBox="0 0 120 80" aria-hidden="true"><rect x="26" y="10" width="34" height="34" class="i-a"/><rect x="60" y="10" width="20" height="34" class="i-b"/><rect x="26" y="44" width="34" height="20" class="i-b"/><rect x="60" y="44" width="20" height="20" class="i-c"/></svg>
+      <h3 data-i18n="e1title"></h3><p data-i18n="e1short"></p>
+    </a>
+    <a class="idx-card" href="#exp2">
+      <div class="idx-top"><span class="sec-no">02</span><span class="lvl" data-i18n="lvlUni"></span></div>
+      <svg class="idx-ico" viewBox="0 0 120 80" aria-hidden="true"><g class="i-l"><path d="M14 74 L44 6 M36 74 L66 6 M58 74 L88 6 M80 74 L110 6"/><path d="M6 62 L112 50 M8 40 L114 28 M10 18 L116 6"/></g><path class="i-a" d="M47 58 L77 54 L89 26 L59 30 Z"/></svg>
+      <h3 data-i18n="e2title"></h3><p data-i18n="e2short"></p>
+    </a>
+    <a class="idx-card" href="#exp3">
+      <div class="idx-top"><span class="sec-no">03</span><span class="lvl" data-i18n="lvlUni"></span></div>
+      <svg class="idx-ico" viewBox="0 0 120 80" aria-hidden="true"><path class="i-ax" d="M14 40 H106 M60 4 V76"/><circle cx="60" cy="40" r="30" class="i-l"/><circle cx="60" cy="40" r="17" class="i-l"/><circle cx="82" cy="40" r="4.5" class="i-dot"/><circle cx="48" cy="22" r="4.5" class="i-dot"/><circle cx="48" cy="58" r="4.5" class="i-dot"/></svg>
+      <h3 data-i18n="e3title"></h3><p data-i18n="e3short"></p>
+    </a>
+    <a class="idx-card" href="#exp4">
+      <div class="idx-top"><span class="sec-no">04</span><span class="lvl" data-i18n="lvlBoth"></span></div>
+      <svg class="idx-ico" viewBox="0 0 120 80" aria-hidden="true"><path class="i-ax" d="M6 44 H114 M30 4 V76"/><path class="i-a2" d="M6 66 C 22 8, 40 8, 56 44 S 88 82, 114 20"/><path class="i-c2" d="M34 76 L88 6"/><circle cx="61" cy="44" r="3.5" class="i-dot"/></svg>
+      <h3 data-i18n="e4title"></h3><p data-i18n="e4short"></p>
+    </a>
+    <a class="idx-card" href="#exp5">
+      <div class="idx-top"><span class="sec-no">05</span><span class="lvl" data-i18n="lvlBoth"></span></div>
+      <svg class="idx-ico" viewBox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="40" r="34" class="i-l"/><path class="i-a2 thin" data-gen="mod" d=""/></svg>
+      <h3 data-i18n="e5title"></h3><p data-i18n="e5short"></p>
+    </a>
+    <a class="idx-card" href="#exp6">
+      <div class="idx-top"><span class="sec-no">06</span><span class="lvl" data-i18n="lvlUni"></span></div>
+      <svg class="idx-ico" viewBox="0 0 120 80" aria-hidden="true"><path class="i-ax" d="M6 74 H114"/><path class="i-dots" data-gen="bif" d=""/></svg>
+      <h3 data-i18n="e6title"></h3><p data-i18n="e6short"></p>
+    </a>
+  </div>
+</section>
 
-  <!-- ================= §2 Terazi ================= -->
-  <section id="s2">
-    <h2 class="sec"><span class="secnum num" data-n="2">2</span><span data-i18n="s2title"></span></h2>
-    <p class="def" data-i18n="s2def"></p>
-    <p data-i18n="s2how"></p>
-
-    <figure class="fig" id="fig-balance">
-      <div class="eq-big m" id="bal-eq"></div>
-      <div class="bal-grid">
-        <svg id="bal-svg" viewBox="0 0 600 360" role="img" aria-label="Denklem terazisi"></svg>
-        <div class="bal-log">
-          <div class="log-title" data-i18n="logTitle"></div>
-          <table id="bal-log" dir="ltr"></table>
-        </div>
+<!-- ======================= DENEY 01 · HAREZMİ ======================= -->
+<section class="exp" id="exp1">
+  <header class="exp-head">
+    <div class="exp-meta"><span class="sec-no">01</span><span class="exp-label" data-i18n="expLabel"></span><span class="tags" data-i18n="e1tags"></span></div>
+    <h2 data-i18n="e1title"></h2>
+    <p class="exp-lead" data-i18n="e1lead"></p>
+  </header>
+  <div class="inst panel hud">
+    <div class="inst-bar"><span class="led"></span><span data-i18n="e1inst"></span><span class="spacer"></span><span class="mono" id="e1-status"></span></div>
+    <div class="inst-body">
+      <div class="stage">
+        <svg id="e1-svg" viewBox="0 0 640 440" role="img" aria-label="x² + bx = c"></svg>
+        <div class="stage-cap" id="e1-cap"></div>
       </div>
-      <div class="controls">
-        <button class="btn" type="button" data-op="subx">− <i>x</i></button>
-        <button class="btn" type="button" data-op="sub1">− <span class="num" data-n="1">1</span></button>
-        <button class="btn" type="button" data-op="add1">+ <span class="num" data-n="1">1</span></button>
-        <span class="divbox">
-          <input id="div-n" type="number" min="0" step="1" value="2" inputmode="numeric" aria-label="n">
-          <button class="btn" type="button" data-op="div" data-i18n="opDiv"></button>
-        </span>
-        <span class="ctl-spacer"></span>
-        <button class="btn ghost" type="button" id="bal-undo" data-i18n="undo"></button>
-        <button class="btn ghost" type="button" id="bal-new" data-i18n="newEq"></button>
-      </div>
-      <div class="status" id="bal-status" aria-live="polite"></div>
-      <figcaption data-i18n="fig1"></figcaption>
-    </figure>
-  </section>
-
-  <!-- ================= §3 Parabol ================= -->
-  <section id="s3">
-    <h2 class="sec"><span class="secnum num" data-n="3">3</span><span data-i18n="s3title"></span></h2>
-    <p data-i18n="s3p"></p>
-    <div class="display-eq" dir="ltr"><span class="m">Δ = <i>b</i>² − 4<i>ac</i></span><span class="eqno">(<span class="num" data-n="1">1</span>)</span></div>
-    <p data-i18n="s3cases"></p>
-
-    <figure class="fig" id="fig-parabola">
-      <div class="par-grid">
-        <div class="par-canvas-wrap"><canvas id="par-c" aria-label="f(x) grafiği"></canvas></div>
-        <div class="par-side">
-          <div class="fexpr m" id="f-expr" dir="ltr"></div>
-          <label class="sl" dir="ltr"><span class="m"><i>a</i></span><input type="range" id="sa" min="-3" max="3" step="0.1" value="1"><output id="oa"></output></label>
-          <label class="sl" dir="ltr"><span class="m"><i>b</i></span><input type="range" id="sb" min="-6" max="6" step="0.1" value="-2"><output id="ob"></output></label>
-          <label class="sl" dir="ltr"><span class="m"><i>c</i></span><input type="range" id="sc" min="-6" max="6" step="0.1" value="-3"><output id="oc"></output></label>
-          <dl class="readout">
-            <dt data-i18n="lblDelta"></dt><dd id="r-d" class="m"></dd>
-            <dt data-i18n="lblRoots"></dt><dd id="r-r" class="m"></dd>
-            <dt data-i18n="lblVertex"></dt><dd id="r-v" class="m"></dd>
-          </dl>
-          <div class="target-row">
-            <button class="btn" type="button" id="tg-btn"></button>
-            <button class="btn ghost" type="button" id="tg-new" data-i18n="targetNew" hidden></button>
-          </div>
-          <div class="status" id="tg-status" aria-live="polite"></div>
-        </div>
-      </div>
-      <figcaption data-i18n="fig2"></figcaption>
-    </figure>
-  </section>
-
-  <!-- ================= §4 Akıl okuyan sayı ================= -->
-  <section id="s4">
-    <h2 class="sec"><span class="secnum num" data-n="4">4</span><span data-i18n="s4title"></span></h2>
-    <p data-i18n="s4p"></p>
-
-    <figure class="fig narrow" id="fig-magic">
-      <div class="magic-card">
-        <div class="dots" id="m-dots"></div>
-        <div class="m-text" id="m-text"></div>
-        <div class="controls center">
-          <button class="btn primary" type="button" id="m-go"></button>
-          <button class="btn ghost" type="button" id="m-how" data-i18n="mHow" hidden></button>
-        </div>
-      </div>
-      <div class="theorem" id="m-proof" hidden>
-        <p id="m-prop"></p>
-        <p class="proof"><span id="m-proof-text"></span> <button class="qed" id="qed" type="button" aria-label="∎">∎</button></p>
-      </div>
-    </figure>
-  </section>
-
-  <!-- ================= Ek A: Formül satırı ================= -->
-  <section id="appA">
-    <h2 class="sec app"><span data-i18n="appTitle"></span></h2>
-    <p data-i18n="appP"></p>
-    <div class="repl" dir="ltr">
-      <div id="fx-out" class="fx-out" aria-live="polite"></div>
-      <form id="fx-form" autocomplete="off">
-        <span class="prompt">›</span>
-        <input id="fx-in" data-i18n-ph="appPh" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="formül">
-        <button class="btn" type="submit">=</button>
-      </form>
+      <aside class="ro">
+        <div class="ro-title" data-i18n="roDeriv"></div>
+        <ol class="deriv" id="e1-deriv"></ol>
+        <div class="ro-title" data-i18n="roMeasure"></div>
+        <dl class="ro-grid" id="e1-ro"></dl>
+      </aside>
     </div>
-  </section>
-
-  <!-- ================= Kaynakça ================= -->
-  <section id="refs" class="refs-sec">
-    <h2 class="sec"><span data-i18n="refTitle"></span></h2>
-    <ol class="refs" dir="ltr">
-      <li>al-Khwārizmī, M. ibn Mūsā (c. 820). <i>al-Kitāb al-mukhtaṣar fī ḥisāb al-jabr wa'l-muqābala</i>. Baghdad.</li>
-      <li>Rosen, F. (1831). <i>The Algebra of Mohammed ben Musa</i>. London: Oriental Translation Fund.</li>
-      <li>Euler, L. (1748). <i>Introductio in analysin infinitorum</i>. Lausanne: Bousquet.</li>
-      <li>Hardy, G. H. (1940). <i>Ramanujan: Twelve Lectures on Subjects Suggested by His Life and Work</i>. Cambridge University Press.</li>
-      <li>Metropolis, N. &amp; Ulam, S. (1949). The Monte Carlo method. <i>Journal of the American Statistical Association</i>, 44(247), 335–341.</li>
+    <div class="inst-ctl">
+      <div class="ctl-row">
+        <button class="btn sm" type="button" id="e1-prev" data-i18n="prev"></button>
+        <div class="dots" id="e1-dots"></div>
+        <button class="btn sm" type="button" id="e1-next" data-i18n="next"></button>
+        <button class="btn sm primary" type="button" id="e1-play"></button>
+        <span class="spacer"></span>
+        <button class="btn sm ghost" type="button" id="e1-reset" data-i18n="e1reset"></button>
+      </div>
+      <div class="ctl-row">
+        <label class="rng"><span class="rng-l"><i>b</i></span><input type="range" id="e1-b" min="1" max="24" step="0.5" value="10"><output id="e1-bo"></output></label>
+        <label class="rng"><span class="rng-l"><i>c</i></span><input type="range" id="e1-c" min="1" max="200" step="1" value="39"><output id="e1-co"></output></label>
+      </div>
+    </div>
+  </div>
+  <div class="observe">
+    <h3 data-i18n="obsTitle"></h3>
+    <ol class="obs">
+      <li><p data-i18n="e1q1"></p><details><summary data-i18n="showAns"></summary><p data-i18n="e1a1"></p></details></li>
+      <li><p data-i18n="e1q2"></p><details><summary data-i18n="showAns"></summary><p data-i18n="e1a2"></p></details></li>
+      <li><p data-i18n="e1q3"></p><details><summary data-i18n="showAns"></summary><p data-i18n="e1a3"></p></details></li>
     </ol>
-    <button class="lost-x" id="lost-x" type="button" aria-label="x">x</button>
-  </section>
+  </div>
+</section>
+
+<!-- ======================= DENEY 02 · MATRİS ======================= -->
+<section class="exp" id="exp2">
+  <header class="exp-head">
+    <div class="exp-meta"><span class="sec-no">02</span><span class="exp-label" data-i18n="expLabel"></span><span class="tags" data-i18n="e2tags"></span></div>
+    <h2 data-i18n="e2title"></h2>
+    <p class="exp-lead" data-i18n="e2lead"></p>
+  </header>
+  <div class="inst panel hud">
+    <div class="inst-bar"><span class="led"></span><span data-i18n="e2inst"></span><span class="spacer"></span><span class="mono" id="e2-badge"></span></div>
+    <div class="inst-body">
+      <div class="stage">
+        <div class="cv-wrap"><canvas id="e2-c" class="cv" aria-label="2×2"></canvas><div class="cv-hint" data-i18n="e2drag"></div></div>
+      </div>
+      <aside class="ro">
+        <div class="ro-title" data-i18n="roMeasure"></div>
+        <dl class="ro-grid wide" id="e2-ro"></dl>
+        <div class="msg" id="e2-msg"></div>
+      </aside>
+    </div>
+    <div class="inst-ctl">
+      <div class="ctl-row">
+        <div class="mat-in">
+          <span class="mat-l"><i>A</i> =</span>
+          <div class="mat-grid">
+            <input type="number" step="0.25" id="e2-a" class="mi ci" aria-label="a">
+            <input type="number" step="0.25" id="e2-b" class="mi cj" aria-label="b">
+            <input type="number" step="0.25" id="e2-c-in" class="mi ci" aria-label="c">
+            <input type="number" step="0.25" id="e2-d" class="mi cj" aria-label="d">
+          </div>
+        </div>
+        <div class="preset-row" id="e2-presets">
+          <button class="btn sm ghost" type="button" data-preset="I" data-i18n="e2pI"></button>
+          <button class="btn sm ghost" type="button" data-preset="r90" data-i18n="e2pR90"></button>
+          <button class="btn sm ghost" type="button" data-preset="r30" data-i18n="e2pR30"></button>
+          <button class="btn sm ghost" type="button" data-preset="ref" data-i18n="e2pRef"></button>
+          <button class="btn sm ghost" type="button" data-preset="shear" data-i18n="e2pShear"></button>
+          <button class="btn sm ghost" type="button" data-preset="scale" data-i18n="e2pScale"></button>
+          <button class="btn sm ghost" type="button" data-preset="sing" data-i18n="e2pSing"></button>
+        </div>
+      </div>
+      <div class="ctl-row">
+        <label class="sw"><input type="checkbox" id="e2-snap" checked><span class="sw-ui"></span><span data-i18n="e2snap"></span></label>
+        <label class="sw"><input type="checkbox" id="e2-eig" checked><span class="sw-ui"></span><span data-i18n="e2eig"></span></label>
+        <label class="sw"><input type="checkbox" id="e2-circ"><span class="sw-ui"></span><span data-i18n="e2circ"></span></label>
+        <label class="sw"><input type="checkbox" id="e2-vec" checked><span class="sw-ui"></span><span data-i18n="e2vec"></span></label>
+        <span class="spacer"></span>
+        <button class="btn sm" type="button" id="e2-anim" data-i18n="e2anim"></button>
+        <button class="btn sm" type="button" id="e2-inv" data-i18n="e2inv"></button>
+      </div>
+    </div>
+  </div>
+  <div class="observe">
+    <h3 data-i18n="obsTitle"></h3>
+    <ol class="obs">
+      <li><p data-i18n="e2q1"></p><details><summary data-i18n="showAns"></summary><p data-i18n="e2a1"></p></details></li>
+      <li><p data-i18n="e2q2"></p><details><summary data-i18n="showAns"></summary><p data-i18n="e2a2"></p></details></li>
+      <li><p data-i18n="e2q3"></p><details><summary data-i18n="showAns"></summary><p data-i18n="e2a3"></p></details></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= DENEY 03 · KARMAŞIK KÖKLER ======================= -->
+<section class="exp" id="exp3">
+  <header class="exp-head">
+    <div class="exp-meta"><span class="sec-no">03</span><span class="exp-label" data-i18n="expLabel"></span><span class="tags" data-i18n="e3tags"></span></div>
+    <h2 data-i18n="e3title"></h2>
+    <p class="exp-lead" data-i18n="e3lead"></p>
+  </header>
+  <div class="inst panel hud">
+    <div class="inst-bar"><span class="led"></span><span data-i18n="e3inst"></span><span class="spacer"></span><span class="mono" id="e3-badge"></span></div>
+    <div class="inst-body">
+      <div class="stage">
+        <div class="cv-wrap square"><canvas id="e3-c" class="cv" aria-label="p(z)"></canvas><div class="cv-hint" data-i18n="e3legend"></div></div>
+      </div>
+      <aside class="ro">
+        <div class="ro-title" data-i18n="roMeasure"></div>
+        <div class="poly-box" id="e3-poly"></div>
+        <dl class="ro-grid" id="e3-ro"></dl>
+        <div class="msg" id="e3-msg"></div>
+        <div class="ro-title" data-i18n="e3graph"></div>
+        <div class="cv-wrap mini"><canvas id="e3-g" class="cv"></canvas></div>
+      </aside>
+    </div>
+    <div class="inst-ctl">
+      <div class="ctl-row">
+        <label class="sw"><input type="checkbox" id="e3-real" checked><span class="sw-ui"></span><span data-i18n="e3realMode"></span></label>
+        <button class="btn sm" type="button" id="e3-add-real" data-i18n="e3addReal"></button>
+        <button class="btn sm" type="button" id="e3-add-pair" data-i18n="e3addPair"></button>
+        <button class="btn sm" type="button" id="e3-add-root" data-i18n="e3addRoot"></button>
+        <button class="btn sm ghost" type="button" id="e3-rem" data-i18n="e3remove"></button>
+        <span class="spacer"></span>
+        <button class="btn sm ghost" type="button" data-e3preset="unity" data-i18n="e3pUnity"></button>
+        <button class="btn sm ghost" type="button" data-e3preset="i" data-i18n="e3pI"></button>
+        <button class="btn sm ghost" type="button" data-e3preset="random" data-i18n="e3pRandom"></button>
+      </div>
+      <div class="ctl-row">
+        <label class="sw"><input type="checkbox" id="e3-rings" checked><span class="sw-ui"></span><span data-i18n="e3rings"></span></label>
+        <label class="sw"><input type="checkbox" id="e3-contour"><span class="sw-ui"></span><span data-i18n="e3contour"></span></label>
+        <label class="rng"><span class="rng-l"><i>R</i></span><input type="range" id="e3-R" min="0.1" max="3.4" step="0.01" value="1.5"><output id="e3-Ro"></output></label>
+        <label class="sel"><span data-i18n="e3view"></span>
+          <select id="e3-view"><option value="2">±2</option><option value="2.5" selected>±2.5</option><option value="3.5">±3.5</option></select>
+        </label>
+      </div>
+    </div>
+  </div>
+  <div class="observe">
+    <h3 data-i18n="obsTitle"></h3>
+    <ol class="obs">
+      <li><p data-i18n="e3q1"></p><details><summary data-i18n="showAns"></summary><p data-i18n="e3a1"></p></details></li>
+      <li><p data-i18n="e3q2"></p><details><summary data-i18n="showAns"></summary><p data-i18n="e3a2"></p></details></li>
+      <li><p data-i18n="e3q3"></p><details><summary data-i18n="showAns"></summary><p data-i18n="e3a3"></p></details></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= DENEY 04 · OSİLOSKOP ======================= -->
+<section class="exp" id="exp4">
+  <header class="exp-head">
+    <div class="exp-meta"><span class="sec-no">04</span><span class="exp-label" data-i18n="expLabel"></span><span class="tags" data-i18n="e4tags"></span></div>
+    <h2 data-i18n="e4title"></h2>
+    <p class="exp-lead" data-i18n="e4lead"></p>
+  </header>
+  <div class="inst panel hud">
+    <div class="inst-bar"><span class="led"></span><span data-i18n="e4inst"></span><span class="spacer"></span><span class="mono" id="e4-cursor"></span></div>
+    <div class="chan-row">
+      <label class="chan c1"><input type="checkbox" class="chan-on" data-ch="0" checked aria-label="f"><span class="chan-n">f(x) =</span><input type="text" class="chan-in" data-ch="0" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+      <label class="chan c2"><input type="checkbox" class="chan-on" data-ch="1" checked aria-label="g"><span class="chan-n">g(x) =</span><input type="text" class="chan-in" data-ch="1" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+      <label class="chan c3"><input type="checkbox" class="chan-on" data-ch="2" checked aria-label="h"><span class="chan-n">h(x) =</span><input type="text" class="chan-in" data-ch="2" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+    </div>
+    <div class="chan-err" id="e4-err"></div>
+    <div class="inst-body">
+      <div class="stage">
+        <div class="cv-wrap"><canvas id="e4-c" class="cv" tabindex="0" aria-label="f(x)"></canvas><div class="cv-hint" id="e4-hint"></div></div>
+      </div>
+      <aside class="ro">
+        <div class="ro-title" data-i18n="e4params"></div>
+        <div class="params" id="e4-params"></div>
+        <div class="ro-title" data-i18n="roMeasure"></div>
+        <div class="tbl-wrap"><table class="tbl" id="e4-meas"></table></div>
+        <div id="e4-newton-box" hidden>
+          <div class="ro-title"><span data-i18n="e4newtonT"></span><button class="btn xs ghost" type="button" id="e4-csv">⤓ CSV</button></div>
+          <div class="tbl-wrap"><table class="tbl" id="e4-ntab"></table></div>
+          <div class="msg" id="e4-nmsg"></div>
+        </div>
+      </aside>
+    </div>
+    <div class="inst-ctl">
+      <div class="ctl-row">
+        <button class="btn sm" type="button" id="e4-newton" aria-pressed="false" data-i18n="e4newton"></button>
+        <label class="sw"><input type="checkbox" id="e4-sroots" checked><span class="sw-ui"></span><span data-i18n="e4roots"></span></label>
+        <label class="sw"><input type="checkbox" id="e4-sext" checked><span class="sw-ui"></span><span data-i18n="e4ext"></span></label>
+        <label class="sw"><input type="checkbox" id="e4-sint" checked><span class="sw-ui"></span><span data-i18n="e4int"></span></label>
+        <span class="spacer"></span>
+        <button class="btn sm ghost icon" type="button" id="e4-zin" data-i18n-title="e4zoomIn">＋</button>
+        <button class="btn sm ghost icon" type="button" id="e4-zout" data-i18n-title="e4zoomOut">－</button>
+        <button class="btn sm ghost" type="button" id="e4-home" data-i18n="e4home"></button>
+        <label class="sel"><span data-i18n="e4examples"></span>
+          <select id="e4-ex"></select>
+        </label>
+      </div>
+      <p class="fine" data-i18n="e4syntax"></p>
+    </div>
+  </div>
+  <div class="observe">
+    <h3 data-i18n="obsTitle"></h3>
+    <ol class="obs">
+      <li><p data-i18n="e4q1"></p><details><summary data-i18n="showAns"></summary><p data-i18n="e4a1"></p></details></li>
+      <li><p data-i18n="e4q2"></p><details><summary data-i18n="showAns"></summary><p data-i18n="e4a2"></p></details></li>
+      <li><p data-i18n="e4q3"></p><details><summary data-i18n="showAns"></summary><p data-i18n="e4a3"></p></details></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= DENEY 05 · MODÜLER ======================= -->
+<section class="exp" id="exp5">
+  <header class="exp-head">
+    <div class="exp-meta"><span class="sec-no">05</span><span class="exp-label" data-i18n="expLabel"></span><span class="tags" data-i18n="e5tags"></span></div>
+    <h2 data-i18n="e5title"></h2>
+    <p class="exp-lead" data-i18n="e5lead"></p>
+  </header>
+  <div class="inst panel hud">
+    <div class="inst-bar"><span class="led"></span><span data-i18n="e5inst"></span><span class="spacer"></span><span class="mono" id="e5-badge"></span></div>
+    <div class="inst-body">
+      <div class="stage">
+        <div class="cv-wrap square"><canvas id="e5-c" class="cv" aria-label="k ↦ m·k mod n"></canvas></div>
+      </div>
+      <aside class="ro">
+        <div class="ro-title" data-i18n="roMeasure"></div>
+        <dl class="ro-grid" id="e5-ro"></dl>
+        <div class="msg" id="e5-msg"></div>
+      </aside>
+    </div>
+    <div class="inst-ctl">
+      <div class="ctl-row">
+        <label class="rng"><span class="rng-l"><i>n</i></span><input type="range" id="e5-n" min="3" max="500" step="1" value="200"><output id="e5-no"></output></label>
+        <label class="rng"><span class="rng-l"><i>m</i></span><input type="range" id="e5-m" min="0" max="100" step="0.01" value="2"><input type="number" id="e5-mi" class="num-in" step="1" min="0" max="100" aria-label="m"></label>
+      </div>
+      <div class="ctl-row">
+        <button class="btn sm primary" type="button" id="e5-play"></button>
+        <label class="rng short"><span class="rng-l" data-i18n="e5speed"></span><input type="range" id="e5-speed" min="0.01" max="2" step="0.01" value="0.25"></label>
+        <button class="btn sm" type="button" id="e5-round" data-i18n="e5round"></button>
+        <label class="sw"><input type="checkbox" id="e5-cyc"><span class="sw-ui"></span><span data-i18n="e5cycles"></span></label>
+        <span class="spacer"></span>
+        <button class="btn sm ghost" type="button" data-m="2">m = 2</button>
+        <button class="btn sm ghost" type="button" data-m="3">m = 3</button>
+        <button class="btn sm ghost" type="button" data-m="7">m = 7</button>
+        <button class="btn sm ghost" type="button" data-m="10">m = 10</button>
+        <button class="btn sm ghost" type="button" data-m="-1">m = n − 1</button>
+      </div>
+    </div>
+  </div>
+  <div class="observe">
+    <h3 data-i18n="obsTitle"></h3>
+    <ol class="obs">
+      <li><p data-i18n="e5q1"></p><details><summary data-i18n="showAns"></summary><p data-i18n="e5a1"></p></details></li>
+      <li><p data-i18n="e5q2"></p><details><summary data-i18n="showAns"></summary><p data-i18n="e5a2"></p></details></li>
+      <li><p data-i18n="e5q3"></p><details><summary data-i18n="showAns"></summary><p data-i18n="e5a3"></p></details></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= DENEY 06 · KAOS ======================= -->
+<section class="exp" id="exp6">
+  <header class="exp-head">
+    <div class="exp-meta"><span class="sec-no">06</span><span class="exp-label" data-i18n="expLabel"></span><span class="tags" data-i18n="e6tags"></span></div>
+    <h2 data-i18n="e6title"></h2>
+    <p class="exp-lead" data-i18n="e6lead"></p>
+  </header>
+  <div class="inst panel hud">
+    <div class="inst-bar"><span class="led"></span><span data-i18n="e6inst"></span><span class="spacer"></span><span class="mono" id="e6-badge"></span></div>
+    <div class="bif-wrap">
+      <div class="cv-wrap wide"><canvas id="e6-bif" class="cv" tabindex="0" aria-label="bifurcation"></canvas><div class="cv-hint tr" id="e6-hint" data-i18n="e6bifHint"></div></div>
+    </div>
+    <div class="inst-body three">
+      <div class="stage">
+        <div class="cv-label" data-i18n="e6cobweb"></div>
+        <div class="cv-wrap square"><canvas id="e6-cob" class="cv"></canvas></div>
+      </div>
+      <div class="stage">
+        <div class="cv-label" data-i18n="e6series"></div>
+        <div class="cv-wrap series"><canvas id="e6-ser" class="cv"></canvas></div>
+      </div>
+      <aside class="ro">
+        <div class="ro-title" data-i18n="roMeasure"></div>
+        <dl class="ro-grid" id="e6-ro"></dl>
+      </aside>
+    </div>
+    <div class="inst-ctl">
+      <div class="ctl-row">
+        <button class="btn sm ghost" type="button" data-win="full" data-i18n="e6wFull"></button>
+        <button class="btn sm ghost" type="button" data-win="double" data-i18n="e6wDouble"></button>
+        <button class="btn sm ghost" type="button" data-win="w3" data-i18n="e6w3"></button>
+        <span class="spacer"></span>
+        <button class="btn sm primary" type="button" id="e6-play" data-i18n="e6play"></button>
+        <button class="btn sm ghost" type="button" id="e6-csv">⤓ CSV</button>
+      </div>
+      <div class="ctl-row">
+        <label class="rng"><span class="rng-l"><i>r</i></span><input type="range" id="e6-r" min="2.5" max="4" step="0.0001" value="3.2"><input type="number" id="e6-ri" class="num-in wide" step="0.0001" min="0" max="4" aria-label="r"></label>
+        <label class="rng"><span class="rng-l"><i>x</i>₀</span><input type="range" id="e6-x0" min="0.01" max="0.99" step="0.01" value="0.2"><output id="e6-x0o"></output></label>
+        <label class="rng short"><span class="rng-l" data-i18n="e6steps"></span><input type="range" id="e6-n" min="5" max="200" step="1" value="60"><output id="e6-no"></output></label>
+      </div>
+    </div>
+  </div>
+  <div class="observe">
+    <h3 data-i18n="obsTitle"></h3>
+    <ol class="obs">
+      <li><p data-i18n="e6q1"></p><details><summary data-i18n="showAns"></summary><p data-i18n="e6a1"></p></details></li>
+      <li><p data-i18n="e6q2"></p><details><summary data-i18n="showAns"></summary><p data-i18n="e6a2"></p></details></li>
+      <li><p data-i18n="e6q3"></p><details><summary data-i18n="showAns"></summary><p data-i18n="e6a3"></p></details></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ======================= LAB TERMİNALİ ======================= -->
+<section class="block" id="terminal">
+  <div class="sec-head"><span class="sec-no">&gt;_</span><h2 data-i18n="termTitle"></h2></div>
+  <p class="sec-lead" data-i18n="termLead"></p>
+  <div class="term">
+    <div class="term-bar"><span class="tdot r"></span><span class="tdot y"></span><span class="tdot g"></span><span class="term-title">x-lab — ~/deneyler</span></div>
+    <div class="term-out" id="term-out" aria-live="polite"></div>
+    <form class="term-form" id="term-form" autocomplete="off">
+      <label class="term-ps" for="term-in">x-lab:~$</label>
+      <input id="term-in" data-i18n-ph="termPh" spellcheck="false" autocapitalize="off" autocomplete="off">
+    </form>
+  </div>
+  <div class="term-chips" id="term-chips">
+    <button type="button" class="tchip" data-i18n="tc1"></button>
+    <button type="button" class="tchip" data-i18n="tc2"></button>
+    <button type="button" class="tchip" data-i18n="tc3"></button>
+    <button type="button" class="tchip" data-i18n="tc4"></button>
+    <button type="button" class="tchip" data-i18n="tc5"></button>
+    <button type="button" class="tchip" data-i18n="tc6"></button>
+    <button type="button" class="tchip" data-i18n="tc7"></button>
+  </div>
+</section>
+
+<!-- ======================= KAYNAKÇA ======================= -->
+<section class="block refs" id="refs">
+  <div class="sec-head"><span class="sec-no">§</span><h2 data-i18n="refTitle"></h2></div>
+  <ol class="ref-list">
+    <li>al-Khwārizmī, M. ibn Mūsā (c. 820). <i>al-Kitāb al-mukhtaṣar fī ḥisāb al-jabr wa'l-muqābala</i>. Baghdad.</li>
+    <li>Rosen, F. (1831). <i>The Algebra of Mohammed ben Musa</i>. London: Oriental Translation Fund.</li>
+    <li>Gauss, C. F. (1799). <i>Demonstratio nova theorematis omnem functionem algebraicam rationalem integram unius variabilis in factores reales primi vel secundi gradus resolvi posse</i>. Helmstedt.</li>
+    <li>Wegert, E. (2012). <i>Visual Complex Functions: An Introduction with Phase Portraits</i>. Basel: Birkhäuser.</li>
+    <li>Strang, G. (2016). <i>Introduction to Linear Algebra</i> (5th ed.). Wellesley-Cambridge Press.</li>
+    <li>Raphson, J. (1690). <i>Analysis Aequationum Universalis</i>. London.</li>
+    <li>May, R. M. (1976). Simple mathematical models with very complicated dynamics. <i>Nature</i>, 261(5560), 459–467.</li>
+    <li>Li, T.-Y. &amp; Yorke, J. A. (1975). Period three implies chaos. <i>The American Mathematical Monthly</i>, 82(10), 985–992.</li>
+    <li>Feigenbaum, M. J. (1978). Quantitative universality for a class of nonlinear transformations. <i>Journal of Statistical Physics</i>, 19(1), 25–52.</li>
+    <li>Gauss, C. F. (1801). <i>Disquisitiones Arithmeticae</i>. Leipzig.</li>
+    <li>Ireland, K. &amp; Rosen, M. (1990). <i>A Classical Introduction to Modern Number Theory</i> (2nd ed.). New York: Springer.</li>
+    <li>Mandelbrot, B. B. (1980). Fractal aspects of the iteration of z ↦ λz(1−z) for complex λ and z. <i>Annals of the New York Academy of Sciences</i>, 357, 249–259.</li>
+    <li>Hardy, G. H. (1940). <i>Ramanujan: Twelve Lectures on Subjects Suggested by His Life and Work</i>. Cambridge University Press.</li>
+    <li>Euler, L. (1748). <i>Introductio in analysin infinitorum</i>. Lausanne: Bousquet.</li>
+    <li>Metropolis, N. &amp; Ulam, S. (1949). The Monte Carlo method. <i>Journal of the American Statistical Association</i>, 44(247), 335–341.</li>
+  </ol>
+  <button class="lost-x" id="lost-x" type="button" aria-label="x">x</button>
+</section>
+
 </main>
 
 <footer class="foot">
-  <div class="page">
+  <div class="foot-in">
+    <div class="foot-brand"><b>x-LAB</b><span class="mono dim">v2.0 · <span data-i18n="brandSub"></span></span></div>
     <a href="#cevaplar" id="key-link" class="key-link" data-i18n="keyLink"></a>
-    <p class="colophon" data-i18n="colophon"></p>
-    <p class="colophon small">© <span class="num" data-n="2026">2026</span></p>
+    <p class="dim" data-i18n="footNote"></p>
+    <p class="dim small" data-i18n="colophon"></p>
   </div>
 </footer>
 
-<!-- ================= Cevap paneli ================= -->
+<!-- ======================= CEVAP PANELİ ======================= -->
 <div id="panel" class="drawer" hidden>
   <div class="drawer-backdrop" data-close></div>
   <aside class="drawer-box" role="dialog" aria-modal="true" aria-labelledby="panel-title">
     <header class="drawer-head">
-      <h2 id="panel-title" data-i18n="panelTitle"></h2>
-      <button class="icon-btn" type="button" data-close data-i18n-title="close">×</button>
+      <div><div class="mono dim small">x-LAB / <span data-i18n="panelKicker"></span></div><h2 id="panel-title" data-i18n="panelTitle"></h2></div>
+      <button class="icon-btn" type="button" data-close data-i18n-title="close">✕</button>
     </header>
-    <p class="muted" data-i18n="panelIntro"></p>
-    <div class="progress"><div class="progress-bar"><span id="prog-fill"></span></div><span id="prog-text"></span></div>
+    <p class="dim" data-i18n="panelIntro"></p>
+    <div class="progress"><div class="progress-bar"><span id="prog-fill"></span></div><span id="prog-text" class="mono"></span></div>
     <ol id="egg-list" class="egg-list"></ol>
-    <button class="btn ghost small" type="button" id="reset-btn" data-i18n="reset"></button>
+    <button class="btn sm ghost" type="button" id="reset-btn" data-i18n="reset"></button>
   </aside>
 </div>
 
-<!-- ================= Modal & bildirimler ================= -->
 <div id="modal" class="modal" hidden>
   <div class="modal-backdrop" data-close></div>
   <div class="modal-box" role="dialog" aria-modal="true">
-    <button class="icon-btn modal-x" type="button" data-close aria-label="×">×</button>
+    <button class="icon-btn modal-x" type="button" data-close aria-label="✕">✕</button>
     <div id="modal-body"></div>
   </div>
 </div>
 <div id="toasts" class="toasts" aria-live="polite"></div>
 
-<script src="i18n.js"></script>
-<script src="app.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="i18n.js?v=2.0"></script>
+<script defer src="app.js?v=2.0"></script>
 </body>
 </html>

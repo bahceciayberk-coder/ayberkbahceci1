@@ -1,65 +1,77 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="tr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>x = 404?</title>
+<title>x = 404? · x-LAB</title>
+<script>(function(){try{var t=JSON.parse(localStorage.getItem('xlab.theme'));if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono&family=Amiri&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@600;700&display=swap">
 <style>
-  :root{--paper:#fbfaf6;--ink:#1c1b19;--muted:#6b665c;--rule:#dcd6c8;--accent:#1f3b73;--xred:#a3262a}
+  :root{--bg:#05090f;--panel:#0b1220;--line:rgba(125,165,230,.16);--text:#e7eef9;--dim:#92a2bc;--cyan:#3ee6ff;--magenta:#ff4fd8;--green:#3df58f;--grid:rgba(90,140,230,.06)}
+  [data-theme="light"]{--bg:#f2f5fa;--panel:#fff;--line:rgba(20,45,90,.14);--text:#0c1628;--dim:#46566f;--cyan:#0a7fc0;--magenta:#c4167c;--green:#12844a;--grid:rgba(20,60,140,.05)}
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--paper);color:var(--ink);
-       font-family:"STIX Two Text","Times New Roman",serif;font-size:19px;line-height:1.6;padding:24px}
-  html[lang="ar"] body{font-family:"Amiri","STIX Two Text",serif;font-size:21px}
-  .card{max-width:560px;text-align:center}
-  .meta{font-variant:small-caps;letter-spacing:.08em;font-size:14px;color:var(--muted);border-top:3px double var(--ink);border-bottom:1px solid var(--ink);padding:4px 0;margin-bottom:30px}
-  .eq{font-size:clamp(54px,12vw,96px);line-height:1;margin:0 0 6px;direction:ltr;unicode-bidi:isolate}
-  .eq i{color:var(--xred);display:inline-block;animation:look 3s ease-in-out infinite}
-  @keyframes look{0%,100%{transform:translateX(0)}30%{transform:translateX(-10px) rotate(-6deg)}60%{transform:translateX(10px) rotate(6deg)}}
-  .sub{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted);margin-bottom:26px}
-  p{margin:0 0 1em}
-  .found{display:inline-block;border:1px solid var(--accent);color:var(--accent);background:#e9eef7;border-radius:999px;padding:3px 14px;font-size:15px;margin:6px 0 22px}
-  a{color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor}
+  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--text);font:400 17px/1.6 "IBM Plex Sans",system-ui,sans-serif;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px}
+  .card{width:min(620px,100%);border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden;box-shadow:0 30px 80px -40px rgba(0,0,0,.7)}
+  .bar{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:1px solid var(--line);font:500 11.5px "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+  .led{width:8px;height:8px;border-radius:50%;background:#ff5d6c;box-shadow:0 0 10px #ff5d6c;animation:b 1.2s steps(2) infinite}
+  @keyframes b{50%{opacity:.2}}
+  .body{padding:34px 30px 30px;text-align:center}
+  .eq{font:700 clamp(56px,13vw,104px)/1 "Space Grotesk",sans-serif;letter-spacing:-.04em;position:relative;display:inline-block}
+  .eq i{font:italic 600 1em Georgia,serif;color:var(--magenta)}
+  .eq::before,.eq::after{content:attr(data-t);position:absolute;inset:0;opacity:.55;mix-blend-mode:screen}
+  .eq::before{color:var(--cyan);animation:g1 2.6s infinite steps(1)}
+  .eq::after{color:var(--magenta);animation:g2 2.6s infinite steps(1)}
+  @keyframes g1{0%,86%,100%{transform:none;clip-path:inset(0 0 0 0);opacity:0}88%{transform:translate(-4px,2px);clip-path:inset(20% 0 50% 0);opacity:.7}92%{transform:translate(3px,-1px);clip-path:inset(60% 0 10% 0);opacity:.7}}
+  @keyframes g2{0%,88%,100%{transform:none;opacity:0}90%{transform:translate(4px,-2px);clip-path:inset(40% 0 30% 0);opacity:.7}94%{transform:translate(-3px,1px);clip-path:inset(5% 0 75% 0);opacity:.7}}
+  svg{display:block;width:100%;height:70px;margin:18px 0 6px}
+  svg path{fill:none;stroke:var(--cyan);stroke-width:2;stroke-linejoin:round}
+  .sub{font:500 12px "JetBrains Mono",monospace;color:var(--dim);letter-spacing:.08em;margin-bottom:18px}
+  p{margin:0 0 18px;color:var(--dim)}
+  p i{color:var(--magenta)}
+  .found{display:inline-block;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:4px 14px;font:500 13px "JetBrains Mono",monospace;margin-bottom:22px}
+  a{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:12px;background:var(--cyan);color:#00131a;text-decoration:none;font-weight:600}
+  [data-theme="light"] a{color:#fff}
 </style>
 </head>
 <body>
 <div class="card">
-  <div class="meta" id="meta"></div>
-  <div class="eq"><i>x</i> = 404 ?</div>
-  <div class="sub">Error 404 · Page not found · ∄ sayfa</div>
-  <p id="msg"></p>
-  <div class="found" id="found"></div><br>
-  <a id="home" href="./"></a>
+  <div class="bar"><span class="led"></span><span id="bar"></span></div>
+  <div class="body">
+    <div class="eq" data-t="x = 404?"><i>x</i> = 404?</div>
+    <svg viewBox="0 0 600 70" preserveAspectRatio="none" aria-hidden="true"><path id="sig" d=""/></svg>
+    <div class="sub">ERROR 404 · ∄ page · |signal| → 0</div>
+    <p id="msg"></p>
+    <div class="found" id="found"></div><br>
+    <a id="home" href="./"></a>
+  </div>
 </div>
 <script>
 (function(){
-  var T = {
-    tr:{meta:"Etkileşimli Cebir Notları",msg:"<i>x</i> bulunamadı. Aradığınız sayfa tıpkı bir bilinmeyen gibi: var olduğundan emindiniz, ama hiçbir yerde yok.",found:"🔍 Keşif: Kayıp Sayfa",home:"← Ana sayfaya dön"},
-    en:{meta:"Interactive Algebra Notes",msg:"<i>x</i> not found. The page you wanted is just like an unknown: you were sure it existed, yet it is nowhere to be found.",found:"🔍 Discovery: Lost Page",home:"← Back to the main page"},
-    ar:{meta:"ملاحظات تفاعلية في الجبر",msg:"لم يُعثر على <i>x</i>. الصفحة التي تبحث عنها تشبه المجهول تمامًا: كنت متأكدًا من وجودها، لكنها غير موجودة في أي مكان.",found:"🔍 اكتشاف: الصفحة الضائعة",home:"→ العودة إلى الصفحة الرئيسية"},
-    math:{meta:"∮ Notlar(ℝ)",msg:"∄ sayfa : sayfa = <i>x</i>",found:"🔍 ✓",home:"↩ ⌂"}
+  var T={
+    tr:{bar:"x-LAB · sinyal kaybı",msg:"<i>x</i> bulunamadı. Aradığınız sayfa tıpkı bir bilinmeyen gibi: var olduğundan emindiniz, ama hiçbir yerde yok.",found:"◆ keşif: kayıp sayfa",home:"← Laboratuvara dön"},
+    en:{bar:"x-LAB · signal lost",msg:"<i>x</i> not found. The page you wanted is just like an unknown: you were sure it existed, yet it is nowhere to be found.",found:"◆ discovery: lost page",home:"← Back to the laboratory"}
   };
-  function get(k,d){try{var v=localStorage.getItem("xibul."+k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
-  function set(k,v){try{localStorage.setItem("xibul."+k,JSON.stringify(v));}catch(e){}}
-  var lang = get("lang","tr"); if(!T[lang]) lang="tr";
-  var L = T[lang];
-  document.documentElement.lang = lang==="math"?"tr":lang;
-  document.documentElement.dir = lang==="ar"?"rtl":"ltr";
-  document.getElementById("meta").textContent = L.meta;
-  document.getElementById("msg").innerHTML = L.msg;
-  document.getElementById("found").textContent = L.found;
-  var home = document.getElementById("home");
-  home.textContent = L.home;
-  var base = get("base", null);
-  if (!base) {
-    var seg = location.pathname.split("/")[1];
-    base = (location.hostname.slice(-10)===".github.io" && seg) ? "/"+seg+"/" : "/";
-  }
-  home.href = base;
-  var f = get("found", []); if (!Array.isArray(f)) f = [];
-  if (f.indexOf("notfound") < 0) { f.push("notfound"); set("found", f); }
+  function get(k,d){try{var v=localStorage.getItem("xlab."+k);return v===null?d:JSON.parse(v);}catch(e){return d;}}
+  function set(k,v){try{localStorage.setItem("xlab."+k,JSON.stringify(v));}catch(e){}}
+  var lang=get("lang","tr"); var L=T[lang==="en"?"en":"tr"];
+  document.documentElement.lang=lang==="en"?"en":"tr";
+  document.getElementById("bar").textContent=L.bar;
+  document.getElementById("msg").innerHTML=L.msg;
+  document.getElementById("found").textContent=L.found;
+  var home=document.getElementById("home"); home.textContent=L.home;
+  var base=get("base",null);
+  if(!base){var seg=location.pathname.split("/")[1];base=(/\.github\.io$/.test(location.hostname)&&seg)?"/"+seg+"/":"/";}
+  home.href=base;
+  var f=get("found",[]); if(!Array.isArray(f)) f=[];
+  if(f.indexOf("notfound")<0){f.push("notfound");set("found",f);}
+  var path=document.getElementById("sig"), t0=0;
+  function frame(ts){ if(!t0)t0=ts; var tt=(ts-t0)/1000, d="", amp=Math.max(0,26*Math.exp(-tt*0.9));
+    for(var i=0;i<=120;i++){var x=i*5, y=35+amp*Math.sin(i*0.35+tt*6)*Math.sin(i*0.05)+ (Math.random()-.5)*Math.min(6,amp*.3); d+=(i?"L":"M")+x+" "+y.toFixed(1);}
+    path.setAttribute("d",d); if(amp>0.3) requestAnimationFrame(frame); else path.setAttribute("d","M0 35L600 35"); }
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
